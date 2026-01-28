@@ -1,7 +1,6 @@
 import pandas as pd
 import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
+
 import joblib
 
 from sklearn.preprocessing import StandardScaler
@@ -90,7 +89,7 @@ X_test_scaled[num_cols]  = scaler.transform(X_test[num_cols])
 # Train Random Forest on scaled data
 # 3. Model Training with Hyperparameter Tuning & Comparison
 from xgboost import XGBClassifier
-from sklearn.ensemble import VotingClassifier
+
 
 # --- Random Forest ---
 print("\n[Random Forest] Starting Expanded Hyperparameter Tuning...")
@@ -107,7 +106,7 @@ rf_param_dist = {
 rf_random_search = RandomizedSearchCV(
     estimator=rf,
     param_distributions=rf_param_dist,
-    n_iter=30,  # Increased iterations
+    n_iter=30,
     cv=3,
     scoring='accuracy',
     random_state=42,
@@ -141,7 +140,7 @@ xgb_param_dist = {
 xgb_random_search = RandomizedSearchCV(
     estimator=xgb,
     param_distributions=xgb_param_dist,
-    n_iter=30, # Increased iterations
+    n_iter=30,
     cv=3,
     scoring='accuracy',
     random_state=42,
@@ -286,4 +285,3 @@ joblib.dump(best_thresh, os.path.join(models_dir, "best_threshold.pkl"))
 joblib.dump(best_thresh, os.path.join(models_dir, "threshold.pkl"))
 
 print("Done! Model training and comparison complete.")
-
